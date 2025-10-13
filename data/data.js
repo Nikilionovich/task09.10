@@ -1,4 +1,4 @@
-
+const port=3000;
 const contentTypes = {
     ".ico": "image/x-icon",
     ".jpg": "image/jpeg",
@@ -17,4 +17,5 @@ const specialization=["Гуманитарное","Техническое","Ес�
 const trainingformat=["Очное","Заочное","Очно-заочное","Дистанционное"];
 const sexcomposition = ["Совместное","Мужское","Женское"];
 const nameofstudy=["СШ","Уник","Колледж"];
-module.exports={contentTypes,typeinstitutions,specialization,trainingformat,sexcomposition,nameofstudy};
+
+module.exports={contentTypes,typeinstitutions,specialization,trainingformat,sexcomposition,nameofstudy,port};

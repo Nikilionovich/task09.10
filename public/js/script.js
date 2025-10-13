@@ -1,48 +1,41 @@
-const reqSmart = async (reqPath) => {
-  //   const response = await fetch(reqPath, {
-  //     method: "GET",     //можно не писать. fetch по умолчанию отправляет GET
-  //   });
-
+const reqtoserv = async (reqPath) => {
   const response = await fetch(reqPath); //отправляем запрос по пути вида /smart?maxprice=500&brand=samsung
+  console.log(response);
   const data = await response.json(); //получение данные десериализуем
+  await crenderSortedAr(data);
+}
 
-  console.log(data);
-  await renderData(data);
+async function crenderSortedAr(data) {
+  const list = document.getElementById("forstudy");
+  list.textContent="";
+  console.log(data.filteredobj);
+  for (const el of data.filteredobj) {
+   renderData(el);
+  }
+}
+const renderData = (data) => {
+  const temp = document.getElementById("forkye");
+  const list = document.getElementById("forstudy");
+  const item = temp.content.cloneNode(true);
+ item.querySelector("#prid").textContent = data.id;
+  item.querySelector("#namest").textContent = data.nameofstudy;
+  item.querySelector("#firstimg").src = data.firstforimg;
+  item.querySelector("#secondtimg").src = data.secondforimg;
+  console.log(item.querySelector("#secondtimg").src)
+  item.querySelector("#cost").textContent = data.subscriptioncost;
+  item.querySelector("#rateofst").textContent = data.rait;
+  item.querySelector("#countreview").textContent = data.review;
+  item.querySelector("#typeinstitution").textContent = data.typeinstitution;
+  item.querySelector("#special").textContent = data.special;
+  item.querySelector("#sexcomp").textContent = data.sexcomp;
+  item.querySelector("#trainformat").textContent = data.trainformat;
+  list.append(item);
 };
 
-const renderData = async (data) => {
-  document.body.classList.add("fadeOut");
+document.getElementById("btnforouput").addEventListener("click", async () => {
+  const maxrate = document.querySelector("#maxrate").value;
+  const minrate = document.querySelector("#minrate").value;
+  await reqtoserv(`/stadyplace?maxrate=${maxrate}&minrate=${minrate}`);
 
-  const { smartphones, currencyObj } = data; //деконструктуризация -- извлекаем по ключам данные -- теперь они отдельные контанты
-  const renderedData = smartphones
-    .map(
-      (item) =>
-        `<div class="col-md-4 mb-3">
-  <div class="card">
-    <div
-      class="card-body d-flex flex-column align-items-stretch justify-content-center"
-    >
-      <img src="\\img\\smartphones\\${item.src}" alt="smart" />
-      <h5 class="card-title">${item.name}</h5>
-      <p class="card-text dollar-color"><span style="color: #${currencyObj.hexCode};">${item.price}${currencyObj.symbol}</span></p>
-    </div>
-  </div>
-</div>`
-    )
-    .join("");
-
-  setTimeout(() => {
-    document.querySelector("title").textContent = "Catalog";
-    document.querySelector("#container #content").innerHTML = renderedData;
-
-    document.body.classList.remove("fadeOut");
-  }, 1500);
-};
-
-const reqSmartWithParam = async () => {
-  const maxPrice = document.querySelector("#maxPriceInput").value;
-  const subname = document.querySelector("#subnameInput").value;
-  await reqSmart(`/smart?brand=${subname}&maxprice=${maxPrice}`);
-
-  document.title = `maxprice: ${maxPrice || Infinity}; brand=${subname || "-"}`;
-};
+  document.title = `maxrate: ${maxrate || Infinity}; minrate=${minrate || "-"}`;
+});

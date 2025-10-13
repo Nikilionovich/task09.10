@@ -1,13 +1,9 @@
-const { typeinstitutions, specialization, trainingformat, sexcomposition, nameofstudy } = require("../data/data.js")
-const {randomint}=require("../utils/randomizer.js");
-const generaterandomobj = () => {
-    let obj = {
-        id: "",
-        nameofstudy:nameofstudy[randomint(0,nameofstudy.length-1)],
-        firstforimg:`../public/img/${randomint()}.jpg`,
-        secondforimg:`../public/img/${randomint()}.jpg`,
-        
-
+const {objstady}=require("../utils/randomizer")
+    const filterstrok=(minrate,maxrate,sort=true)=>{
+        let filteredobj=[...objstady];
+        if (minrate) filteredobj=filteredobj.filter((a)=>a.rait>minrate);
+        if(maxrate) filteredobj=filteredobj.filter((a)=>a.rait<maxrate);
+        if (sort) filteredobj=filteredobj.sort((a,b)=>a.rait-b.rait);
+        return filteredobj;
     }
-}
-module.exports = {}
+module.exports={filterstrok};

@@ -1,7 +1,4 @@
 const http = require("http");
-const fs = require("fs");
-const path = require("path");
-const url = require("url");
-const port=3000;
-const app = http.createServer(router).listen(port,()=>{console.log(`Рабатает на порте${port}`)});
-  
+const rot=require("./router/getRout")
+const {port}=require("./data/data.js");
+const app = http.createServer(rot).listen(port,()=>{console.log(`Рабатает на порте${port}`)});
